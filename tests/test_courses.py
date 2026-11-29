@@ -1,6 +1,9 @@
+import pytest
 from playwright.sync_api import sync_playwright, expect
 
 
+@pytest.mark.courses
+@pytest.mark.regression
 def test_empty_courses_list():
     with sync_playwright() as playwright:
         # Открываем браузер и создаем новую страницу
@@ -39,6 +42,7 @@ def test_empty_courses_list():
 
         # Проверяем, что на страницу есть заголовок Curses
         title_page_curses = page.get_by_test_id("courses-list-toolbar-title-text")
+        expect(title_page_curses).to_be_visible()
         expect(title_page_curses).to_have_text("Courses")
 
         # Проверить наличие и видимость иконки пустого блока
